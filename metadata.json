@@ -1,0 +1,7 @@
+{
+  "name": "AI Fashion & Hair Stylist",
+  "description": "An AI-powered lookbook and hairstyling application using Gemini.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

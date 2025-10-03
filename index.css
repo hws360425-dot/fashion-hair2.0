@@ -1,0 +1,493 @@
+/* General Styles */
+:root {
+  --background-color: #0d1117;
+  --card-background: #161b22;
+  --border-color: #30363d;
+  --text-color: #c9d1d9;
+  --text-secondary-color: #8b949e;
+  --accent-color: #facc15; /* Yellow */
+  --accent-hover-color: #eab308;
+  --button-secondary-bg: #21262d;
+  --shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  --border-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  font-weight: 500; /* Bolder base font */
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Main Content Layout */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.step-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.step-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem; /* Larger title */
+  font-weight: 700; /* Bolder title */
+  color: var(--text-color);
+}
+
+/* 1. Photo Uploader */
+.image-uploader {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background-color: var(--card-background);
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  position: relative;
+}
+.image-uploader:not(.has-image):hover {
+  border-color: var(--accent-color);
+}
+
+.image-uploader.has-image {
+  border-style: dotted;
+  border-color: var(--accent-color);
+  padding: 4px;
+  background-color: transparent;
+  cursor: default;
+}
+
+.upload-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  color: var(--text-secondary-color);
+}
+.upload-placeholder p {
+  font-weight: 600; /* Bolder */
+  font-size: 1.1rem; /* Larger */
+}
+.upload-icon {
+  color: var(--text-secondary-color);
+}
+.upload-label-hidden {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+.separator {
+  color: var(--border-color);
+  font-weight: 600;
+  margin: 0.25rem 0;
+}
+.camera-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem; /* Larger */
+  font-weight: 700; /* Bolder */
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  z-index: 1; /* Make sure it's clickable */
+}
+.camera-button:hover {
+  background-color: #30363d;
+  border-color: #8b949e;
+}
+
+.image-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-uploader.has-image .image-preview {
+  border-radius: calc(var(--border-radius) - 4px);
+}
+
+.image-actions {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  z-index: 10;
+}
+
+.image-action-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: rgba(13, 17, 23, 0.8);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem; /* Larger */
+  font-weight: 700; /* Bolder */
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  flex: 1;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.image-action-button:hover {
+  background-color: rgba(33, 38, 45, 0.9);
+  border-color: #8b949e;
+}
+
+
+/* 2. Theme Selector */
+.theme-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.theme-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--card-background);
+  border: 2px solid var(--border-color);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  width: 100%;
+  text-align: left;
+  color: var(--text-color);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.theme-card:hover {
+  border-color: #8b949e;
+}
+.theme-card.active {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.3);
+}
+.theme-icon {
+  color: var(--text-secondary-color);
+}
+.theme-card.active .theme-icon {
+  color: var(--accent-color);
+}
+.theme-details h3 {
+  font-size: 1.1rem; /* Larger */
+  font-weight: 700; /* Bolder */
+}
+.theme-details p {
+  font-size: 0.9rem; /* Larger */
+  color: var(--text-secondary-color);
+  font-weight: 500; /* Bolder */
+}
+
+/* 3. Customize Section */
+.customize-section {
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.control-group label {
+  font-weight: 600; /* Bolder */
+  font-size: 1.1rem; /* Larger */
+}
+.label-with-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.label-with-counter span {
+  font-size: 0.9rem;
+  color: var(--text-secondary-color);
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  background-color: var(--button-secondary-bg);
+  color: var(--text-secondary-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem; /* Larger */
+  font-weight: 600; /* Bolder */
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.chip:hover {
+  background-color: #30363d;
+  color: var(--text-color);
+}
+.chip.active {
+  background-color: var(--accent-color);
+  border-color: var(--accent-color);
+  color: var(--background-color);
+  font-weight: 700; /* Bolder */
+}
+
+.custom-style-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+.custom-style-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+.color-picker-wrapper {
+  position: relative;
+  width: 100%;
+}
+.color-picker-wrapper input[type="color"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.color-picker-wrapper .color-preview {
+  display: block;
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+/* Generate Button */
+.generate-button {
+  background: var(--accent-color);
+  color: var(--background-color);
+  border: none;
+  padding: 1rem;
+  font-size: 1.1rem; /* Larger */
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+}
+.generate-button:hover:not(:disabled) {
+  background-color: var(--accent-hover-color);
+}
+.generate-button:disabled {
+  background: #30363d;
+  color: #8b949e;
+  cursor: not-allowed;
+}
+
+/* Results Section */
+.results-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.generated-image-container {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  background-color: var(--card-background);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+}
+.generated-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.results-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.start-over-button, .download-album-button {
+  padding: 1rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 700; /* Bolder */
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.start-over-button {
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+.download-album-button {
+  background-color: var(--accent-color);
+  color: var(--background-color);
+  border: none;
+}
+
+/* Error & Loader */
+.error-message {
+  color: #ffcccc;
+  background-color: #5d2b2b;
+  border: 1px solid #c53030;
+  border-radius: var(--border-radius);
+  padding: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.loader {
+  border: 4px solid #30363d;
+  border-top: 4px solid var(--text-color);
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Modals (Camera & Download) */
+.camera-modal-overlay, .download-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+.camera-modal, .download-modal {
+  background-color: var(--card-background);
+  padding: 2rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 500px;
+}
+.camera-view {
+  width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+}
+.camera-controls {
+  display: flex;
+  gap: 1rem;
+}
+.camera-controls button {
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.capture-button {
+  background: var(--accent-color);
+  color: var(--background-color);
+}
+.cancel-button {
+  background-color: #333;
+  color: #ccc;
+  border: 1px solid #555;
+}
+
+.download-modal h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.download-buttons {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 1rem;
+}
+.download-buttons button {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  background-color: var(--button-secondary-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+.download-buttons button:hover {
+  background-color: #30363d;
+}
+.download-modal .cancel-button {
+  margin-top: 1rem;
+  background-color: transparent;
+  color: var(--text-secondary-color);
+  border: none;
+}
